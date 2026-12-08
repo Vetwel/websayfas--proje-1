@@ -71,7 +71,6 @@ document.addEventListener("DOMContentLoaded", () => {
       <nav class="product-site-nav" aria-label="Ürün sayfası menüsü">
         <a href="index.html">Ana Sayfa</a>
         <a href="index.html#urunler">Ürünler</a>
-        <a href="#product-reviews">Kullanıcı Deneyimleri</a>
         <a href="education.html">Bilgi Merkezi</a>
         <a href="botanik-rehberi.html">Botanik Rehberi</a>
         <a class="product-site-clinic" href="klinik-bul.html">Klinik Bul</a>

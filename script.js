@@ -171,6 +171,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const revealElements = document.querySelectorAll(".reveal");
   const contactForm = document.querySelector("#contact-form");
   const formStatus = document.querySelector("#form-status");
+  const reviewForm = document.querySelector("#yorum-formu");
+  const reviewFormStatus = document.querySelector("#review-form-status");
 
   if (currentYear) currentYear.textContent = new Date().getFullYear();
 
@@ -335,6 +337,64 @@ document.addEventListener("DOMContentLoaded", () => {
       const mailBody = encodeURIComponent(isEnglish ? `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}` : `Ad: ${name}\nE-posta: ${email}\n\nMesaj:\n${message}`);
       formStatus.textContent = isEnglish ? "Your email application is opening. You can send your message from there." : "E-posta uygulamanız açılıyor. Mesajınızı oradan gönderebilirsiniz.";
       formStatus.className = "form-status success";
+      window.location.href = `mailto:info@vetwel.us?subject=${mailSubject}&body=${mailBody}`;
+    });
+  }
+
+  if (reviewForm && reviewFormStatus) {
+    const reviewRequiredFields = reviewForm.querySelectorAll("[required]");
+
+    reviewRequiredFields.forEach((field) => {
+      const clearInvalidState = () => field.classList.remove("invalid");
+      field.addEventListener("input", clearInvalidState);
+      field.addEventListener("change", clearInvalidState);
+    });
+
+    reviewForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      let formIsValid = true;
+      reviewRequiredFields.forEach((field) => {
+        const isRadio = field.type === "radio";
+        const isCheckbox = field.type === "checkbox";
+        const hasValue = isRadio
+          ? Boolean(reviewForm.querySelector('input[name="rating"]:checked'))
+          : isCheckbox
+            ? field.checked
+            : Boolean(field.value.trim());
+
+        const emailIsValid = field.type !== "email" || !field.value || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value);
+        const lengthIsValid = !field.minLength || field.value.length >= field.minLength;
+
+        if (!hasValue || !emailIsValid || !lengthIsValid) {
+          formIsValid = false;
+          field.classList.add("invalid");
+        }
+      });
+
+      if (!formIsValid) {
+        reviewFormStatus.textContent = "Lütfen yıldız puanı dahil tüm zorunlu alanları doğru şekilde doldurun.";
+        reviewFormStatus.className = "form-status error";
+        return;
+      }
+
+      const formData = new FormData(reviewForm);
+      const product = formData.get("product");
+      const rating = formData.get("rating");
+      const owner = formData.get("owner");
+      const email = formData.get("email");
+      const petType = formData.get("petType");
+      const petName = formData.get("petName") || "Belirtilmedi";
+      const duration = formData.get("duration");
+      const review = formData.get("review");
+
+      const mailSubject = encodeURIComponent(`VetWel Ürün Yorumu: ${product} (${rating}/5)`);
+      const mailBody = encodeURIComponent(
+        `Ürün: ${product}\nPuan: ${rating}/5\nAd: ${owner}\nE-posta: ${email}\nPet: ${petType}\nPet adı: ${petName}\nKullanım süresi: ${duration}\n\nYorum:\n${review}\n\nYayın izni: Evet`
+      );
+
+      reviewFormStatus.textContent = "E-posta uygulamanız açılıyor. Yorumunuzu tamamlamak için e-postayı gönderin.";
+      reviewFormStatus.className = "form-status success";
       window.location.href = `mailto:info@vetwel.us?subject=${mailSubject}&body=${mailBody}`;
     });
   }

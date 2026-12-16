@@ -84,5 +84,6 @@ window.VETWEL_CLINICS = [
   {"name":"VETERİNERİUM VET KLİNİĞİ","city":"İstanbul","district":"Beşiktaş","address":"Konaklar Mah. Çöl Kaplanı Fahreddin Paşa Sok. (Akasyalı Sok.) No:9","phone":"02122788887"},
   {"name":"ÜMRANİYE DOĞA VETERİNER","city":"İstanbul","district":"Ümraniye","address":"İstiklal Mah. Mithatpaşa Cad. A Blok No:45-51D","phone":"02163298260"},
   {"name":"PATİMU VETERİNER KLİNİĞİ","city":"İstanbul","district":"Kadıköy","address":"Merdivenköy Mah. Hızırbey Cad. Erdağ Apt. No:158/2","phone":"05016507989"},
-  {"name":"VİTALİS VETERİNER MUAYENEHANESİ","city":"İstanbul","district":"Kadıköy","address":"Bostancı Mah. Prof. Dr. Kemal Akgünder Cad. No:28/A","phone":"02163628206"}
+  {"name":"VİTALİS VETERİNER MUAYENEHANESİ","city":"İstanbul","district":"Kadıköy","address":"Bostancı Mah. Prof. Dr. Kemal Akgünder Cad. No:28/A","phone":"02163628206"},
+  {"name":"PATİSEV VETERİNER KLİNİĞİ","city":"İstanbul","district":"Ataşehir","address":"Atatürk Mah. Vatan Cad. No:2/A","phone":"02165482029"}
 ];

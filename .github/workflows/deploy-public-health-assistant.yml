@@ -13,6 +13,11 @@ on:
       - "package-lock.json"
       - ".assetsignore"
       - "*.html"
+      - "*.js"
+      - "*.css"
+      - "*.pdf"
+      - "qr/**"
+      - ".github/site-safety/**"
       - "en/**"
       - "assets/**"
       - ".github/workflows/deploy-public-health-assistant.yml"
@@ -26,6 +31,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/vetwel-rebuild'
     name: Validate and deploy vetwel-public-ai
     runs-on: ubuntu-latest
     env:
@@ -36,13 +42,19 @@ jobs:
       - name: Check out vetwel-rebuild
         uses: actions/checkout@v4
         with:
-          ref: vetwel-rebuild
+          ref: ${{ github.sha }}
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: npm
+
+      - name: Verify site integrity before deployment
+        env:
+          VETWEL_PREVIOUS_SHA: ${{ github.event.before }}
+        run: node .github/site-safety/validate.mjs
 
       - name: Install dependencies
         run: npm ci

@@ -1,0 +1,24 @@
+name: VetWel site safety
+on:
+  pull_request:
+    branches: [vetwel-rebuild]
+  push:
+    branches: [site-safety-preview, vetwel-rebuild]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check clinic records and site files
+        env:
+          VETWEL_PREVIOUS_SHA: ${{ github.event.before }}
+        run: node .github/site-safety/validate.mjs
